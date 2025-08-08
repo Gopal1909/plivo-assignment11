@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Playground</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .skill-card {
+            @apply bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-200 cursor-pointer transform hover:scale-105 transition-all duration-200 border-2 border-transparent hover:border-blue-200;
+        }
+        .skill-card.active {
+            @apply border-blue-500 bg-blue-50;
+        }
+        .upload-zone {
+            @apply border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-400 transition-colors duration-200;
+        }
+        .upload-zone.active {
+            @apply border-blue-500 bg-blue-50;
+        }
+        .btn-primary {
+            @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+        }
+        .btn-secondary {
+            @apply bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="brain" class="h-8 w-8 text-blue-600"></i>
+                    <span class="text-xl font-bold text-gray-900">AI Playground</span>
+                </div>
+                <div id="userInfo" class="flex items-center space-x-4 hidden">
+                    <span id="welcomeText" class="text-sm text-gray-700"></span>
+                    <button id="logoutBtn" class="flex items-center space-x-1 px-3 py-2 text-sm text-gray-700 hover:text-red-600 transition-colors">
+                        <i data-lucide="log-out" class="h-4 w-4"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Login/Register Section -->
+        <div id="authSection" class="max-w-md mx-auto">
+            <div class="text-center mb-8">
+                <i data-lucide="brain" class="h-12 w-12 text-blue-600 mx-auto mb-4"></i>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">AI Playground</h1>
+                <p class="text-gray-600">Sign in to access AI-powered analysis tools</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4">Sign In</h2>
+                <form id="loginFormElement">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="loginEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="loginPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your password">
+                        </div>
+                        <button type="submit" class="w-full btn-primary">
+                            <span id="loginBtnText">Sign In</span>
+                            <i id="loginSpinner" data-lucide="loader" class="h-4 w-4 animate-spin hidden"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">
+                        Don't have an account? 
+                        <button id="showRegister" class="text-blue-600 hover:text-blue-500 font-medium">Sign up</button>
+                    </p>
+                    <p class="text-xs text-gray-500 mt-2">Demo: admin@example.com / password123</p>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hidden">
+                <h2 class="text-xl font-semibold text-gray-900 mb-4">Create Account</h2>
+                <form id="registerFormElement">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+                            <input type="text" id="registerUsername" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter username">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="registerEmail" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter your email">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input type="password" id="registerPassword" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Enter password">
+                        </div>
+                        <button type="submit" class="w-full btn-primary">
+                            <span id="registerBtnText">Create Account</span>
+                            <i id="registerSpinner" data-lucide="loader" class="h-4 w-4 animate-spin hidden"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account? 
+                        <button id="showLogin" class="text-blue-600 hover:text-blue-500 font-medium">Sign in</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="max-w-7xl mx-auto hidden">
+            <!-- Header -->
+            <div class="mb-8">
+                <div class="flex items-center space-x-3 mb-4">
+                    <i data-lucide="brain" class="h-8 w-8 text-blue-600"></i>
+                    <h1 class="text-3xl font-bold text-gray-900">AI Playground</h1>
+                </div>
+                <p class="text-lg text-gray-600">
+                    Select a skill below to get started with AI-powered analysis.
+                </p>
+            </div>
+
+            <!-- Skill Selector -->
+            <div class="mb-8">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Select AI Skill</label>
+                <select id="skillSelector" class="block w-full pl-4 pr-10 py-3 text-base border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 rounded-lg bg-white">
+                    <option value="conversation">Conversation Analysis (20 points)</option>
+                    <option value="image">Image Analysis (10 points)</option>
+                    <option value="document">Document Summary (20 points)</option>
+                </select>
+            </div>
+
+            <!-- Skill Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="skill-card active" data-skill="conversation">
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2 rounded-lg bg-blue-100">
+                            <i data-lucide="mic" class="h-6 w-6 text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-medium text-blue-900">Conversation Analysis</h3>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">20 pts</span>
+                            </div>
+                            <p class="text-sm text-blue-700">Upload audio files for speech-to-text, speaker diarization, and summarization</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" data-skill="image">
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2 rounded-lg bg-gray-100">
+                            <i data-lucide="image" class="h-6 w-6 text-gray-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-medium text-gray-900">Image Analysis</h3>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">10 pts</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Upload images to generate detailed textual descriptions</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-card" data-skill="document">
+                    <div class="flex items-start space-x-3">
+                        <div class="p-2 rounded-lg bg-gray-100">
+                            <i data-lucide="file-text" class="h-6 w-6 text-gray-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-medium text-gray-900">Document Summary</h3>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">20 pts</span>
+                            </div>
+                            <p class="text-sm text-gray-600">Upload documents (PDF, DOC) or provide URLs for content summarization</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skill Content Areas -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                <!-- Conversation Analysis -->
+                <div id="conversationSkill" class="p-6">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">Conversation Analysis</h2>
+                    <p class="text-gray-600 mb-6">Upload an audio file to get speech-to-text transcription, speaker diarization, and content summary.</p>
+                    
+                    <div class="upload-zone mb-6" id="audioUploadZone">
+                        <i data-lucide="upload" class="h-12 w-12 text-gray-400 mx-auto mb-4"></i>
+                        <p class="text-lg font-medium text-gray-700 mb-2">Upload Audio File</p>
+                        <p class="text-sm text-gray-500 mb-4">Drag and drop or click to select</p>
+                        <p class="text-xs text-gray-400">Supported formats: WAV, MP3, M4A, FLAC, OGG, WEBM (Max 50MB)</p>
+                        <input type="file" id="audioFileInput" accept="audio/*" class="hidden">
+                    </div>
+
+                    <div class="flex space-x-4 mb-6">
+                        <button id="analyzeAudioBtn" class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            <i data-lucide="mic" class="h-4 w-4 mr-2"></i>
+                            <span>Analyze Audio</span>
+                        </button>
+                        <button id="resetAudioBtn" class="btn-secondary hidden">Reset</button>
+                    </div>
+
+                    <div id="audioResults" class="hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Analysis Results</h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i data-lucide="file-text" class="h-5 w-5 text-blue-600 mr-2"></i>
+                                    Transcript
+                                    <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full ml-2">10 pts</span>
+                                </h4>
+                                <div id="transcriptContent" class="text-gray-700 max-h-96 overflow-y-auto"></div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i data-lucide="users" class="h-5 w-5 text-green-600 mr-2"></i>
+                                    Diarization
+                                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full ml-2">10 pts</span>
+                                </h4>
+                                <div id="diarizationContent" class="max-h-96 overflow-y-auto"></div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-2 flex items-center">
+                                    <i data-lucide="file-text" class="h-5 w-5 text-purple-600 mr-2"></i>
+                                    Summary
+                                </h4>
+                                <div id="summaryContent" class="text-gray-700"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Analysis -->
+                <div id="imageSkill" class="p-6 hidden">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">Image Analysis</h2>
+                    <p class="text-gray-600 mb-6">Upload an image to generate detailed textual descriptions and analysis.</p>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div>
+                            <div class="upload-zone mb-6" id="imageUploadZone">
+                                <i data-lucide="upload" class="h-12 w-12 text-gray-400 mx-auto mb-4"></i>
+                                <p class="text-lg font-medium text-gray-700 mb-2">Upload Image</p>
+                                <p class="text-sm text-gray-500 mb-4">Drag and drop or click to select</p>
+                                <p class="text-xs text-gray-400">Supported formats: JPEG, PNG, GIF, WebP, BMP (Max 10MB)</p>
+                                <input type="file" id="imageFileInput" accept="image/*" class="hidden">
+                            </div>
+
+                            <div class="flex space-x-4 mb-6">
+                                <button id="analyzeImageBtn" class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                    <i data-lucide="eye" class="h-4 w-4 mr-2"></i>
+                                    <span>Analyze Image</span>
+                                </button>
+                                <button id="resetImageBtn" class="btn-secondary hidden">Reset</button>
+                            </div>
+
+                            <div id="imagePreview" class="hidden">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Image Preview</h4>
+                                <img id="previewImg" class="w-full h-auto max-h-96 object-contain rounded-lg border border-gray-200">
+                            </div>
+                        </div>
+
+                        <div id="imageResults" class="hidden">
+                            <h3 class="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+                                <i data-lucide="image" class="h-5 w-5 text-blue-600 mr-2"></i>
+                                Analysis Results
+                                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full ml-2">10 pts</span>
+                            </h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <h5 class="text-md font-medium text-gray-900 mb-2">Description</h5>
+                                    <div id="imageDescription" class="bg-gray-50 p-4 rounded-lg text-gray-700"></div>
+                                </div>
+                                <div id="objectsSection" class="hidden">
+                                    <h5 class="text-md font-medium text-gray-900 mb-2">Objects Detected</h5>
+                                    <div id="objectsList" class="bg-blue-50 p-4 rounded-lg"></div>
+                                </div>
+                                <div id="colorsSection" class="hidden">
+                                    <h5 class="text-md font-medium text-gray-900 mb-2">Colors & Visual Elements</h5>
+                                    <div id="colorsList" class="bg-purple-50 p-4 rounded-lg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Summary -->
+                <div id="documentSkill" class="p-6 hidden">
+                    <h2 class="text-2xl font-semibold text-gray-900 mb-2">Document Summary</h2>
+                    <p class="text-gray-600 mb-6">Upload documents (PDF, DOC, DOCX, TXT, RTF) or provide URLs to get concise content summaries.</p>
+                    
+                    <div class="mb-6">
+                        <div class="flex space-x-4 mb-4">
+                            <button id="fileInputBtn" class="btn-primary">
+                                <i data-lucide="file-text" class="h-4 w-4 mr-2"></i>
+                                Upload File
+                            </button>
+                            <button id="urlInputBtn" class="btn-secondary">
+                                <i data-lucide="globe" class="h-4 w-4 mr-2"></i>
+                                Enter URL
+                            </button>
+                        </div>
+                        
+                        <div id="documentFileUpload" class="upload-zone mb-6">
+                            <i data-lucide="upload" class="h-12 w-12 text-gray-400 mx-auto mb-4"></i>
+                            <p class="text-lg font-medium text-gray-700 mb-2">Upload Document</p>
+                            <p class="text-sm text-gray-500 mb-4">Drag and drop or click to select</p>
+                            <p class="text-xs text-gray-400">Supported formats: PDF, DOC, DOCX, TXT, RTF (Max 25MB)</p>
+                            <input type="file" id="documentFileInput" accept=".pdf,.doc,.docx,.txt,.rtf" class="hidden">
+                        </div>
+
+                        <div id="documentUrlInput" class="hidden mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Enter URL</label>
+                            <input type="url" id="urlInput" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="https://example.com/article">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Summary Length</label>
+                            <select id="summaryLength" class="w-48 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="brief">Brief (2-3 sentences)</option>
+                                <option value="medium" selected>Medium (1-2 paragraphs)</option>
+                                <option value="detailed">Detailed (Multiple paragraphs)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex space-x-4 mb-6">
+                            <button id="analyzeDocumentBtn" class="btn-primary disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                <i data-lucide="file-text" class="h-4 w-4 mr-2"></i>
+                                <span>Generate Summary</span>
+                            </button>
+                            <button id="resetDocumentBtn" class="btn-secondary hidden">Reset</button>
+                        </div>
+                    </div>
+
+                    <div id="documentResults" class="hidden">
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+                            <i data-lucide="file-text" class="h-5 w-5 text-blue-600 mr-2"></i>
+                            Summary Results
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full ml-2">20 pts</span>
+                        </h3>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Summary</h4>
+                                <div id="documentSummary" class="text-gray-700"></div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h4 class="text-lg font-semibold text-gray-900 mb-4">Key Points</h4>
+                                <div id="keyPoints" class="space-y-2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
